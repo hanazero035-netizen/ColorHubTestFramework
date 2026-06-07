@@ -1,0 +1,51 @@
+route_cases:
+  - case_id: HTTP-ROUTE-001
+    dimension: http_route_reachability
+    target_type: page
+    path: "/recommends"
+    expected_state: "diagnostic_completed"
+  - case_id: HTTP-ROUTE-002
+    dimension: http_route_reachability
+    target_type: page
+    path: "/search?ref=framework&tag=BLUE"
+    expected_state: "diagnostic_completed"
+    allow_auth_redirect: true
+  - case_id: HTTP-ROUTE-003
+    dimension: http_route_reachability
+    target_type: page
+    path: "/search?ref=framework&tag=green"
+    expected_state: "diagnostic_completed"
+    allow_auth_redirect: true
+  - case_id: HTTP-ROUTE-004
+    dimension: http_route_reachability
+    target_type: page
+    path: "/photos/93XDm"
+    expected_state: "diagnostic_completed"
+    allow_auth_redirect: true
+  - case_id: HTTP-ROUTE-005
+    dimension: http_auth_redirect_diagnosis
+    target_type: page
+    path: "/auth/login"
+    expected_state: "diagnostic_completed"
+
+trace_failure_cases:
+  - case_id: HTTP-TRACE-001
+    dimension: http_trace_failure_url_recheck
+    target_type: trace_final_url
+    max_urls: 5
+    expected_state: "failed_final_urls_rechecked"
+    allow_auth_redirect: true
+
+image_cases:
+  - case_id: HTTP-IMG-001
+    dimension: http_failed_image_recheck
+    target_type: image
+    max_urls: 3
+    expected_content_type: "image/"
+    expected_state: "failed_image_urls_rechecked"
+
+schema_cases:
+  - case_id: HTTP-SCHEMA-001
+    dimension: http_diagnostics_traceability
+    target_type: report_schema
+    expected_state: "http_diagnostic_record_fields_complete"

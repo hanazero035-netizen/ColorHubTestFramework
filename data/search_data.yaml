@@ -1,0 +1,148 @@
+keywords:
+  - blue
+  - green
+  - pink
+
+search_tolerance_cases:
+  - id: normal_english
+    case_id: SEARCH-TOL-001
+    dimension: search_input_tolerance
+    keyword: "blue"
+    expected: "results_or_stable_state"
+  - id: empty_keyword
+    case_id: SEARCH-TOL-002
+    dimension: search_input_tolerance
+    keyword: ""
+    expected: "stable_state"
+  - id: spaces_keyword
+    case_id: SEARCH-TOL-003
+    dimension: search_input_tolerance
+    keyword: "   "
+    expected: "stable_state"
+  - id: uppercase_keyword
+    case_id: SEARCH-TOL-004
+    dimension: search_input_tolerance
+    keyword: "BLUE"
+    expected: "results_or_stable_state"
+  - id: special_chars
+    case_id: SEARCH-TOL-005
+    dimension: search_input_tolerance
+    keyword: "!@#$%^&*()"
+    expected: "stable_state"
+  - id: long_keyword
+    case_id: SEARCH-TOL-006
+    dimension: search_input_tolerance
+    keyword: "blueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblue"
+    expected: "stable_state"
+  - id: chinese_keyword
+    case_id: SEARCH-TOL-007
+    dimension: search_input_tolerance
+    keyword: "自然风光"
+    expected: "results_or_stable_state"
+  - id: no_result_keyword
+    case_id: SEARCH-TOL-008
+    dimension: search_input_tolerance
+    keyword: "zzzz_no_colorhub_result_987654"
+    expected: "empty_or_stable_state"
+
+normal_cases:
+  - case_id: SEARCH-NORMAL-001
+    dimension: search_async_stability
+    keyword: "blue"
+    expected_state: "results_or_stable_state"
+    min_result_count: 1
+    samples: 3
+    interval: 0.5
+  - case_id: SEARCH-NORMAL-002
+    dimension: search_async_stability
+    keyword: "green"
+    expected_state: "results_or_stable_state"
+    min_result_count: 1
+    samples: 3
+    interval: 0.5
+  - case_id: SEARCH-NORMAL-003
+    dimension: search_async_stability
+    keyword: "pink"
+    expected_state: "results_or_stable_state"
+    min_result_count: 1
+    samples: 3
+    interval: 0.5
+  - case_id: SEARCH-NORMAL-004
+    dimension: search_input_tolerance
+    keyword: "自然风光"
+    expected_state: "results_or_stable_state"
+    min_result_count: 1
+    samples: 3
+    interval: 0.5
+  - case_id: SEARCH-NORMAL-005
+    dimension: search_async_stability
+    keyword: "BLUE"
+    expected_state: "case_insensitive_or_stable_state"
+    min_result_count: 1
+    samples: 3
+    interval: 0.5
+  - case_id: SEARCH-NORMAL-006
+    dimension: search_async_stability
+    keyword: "Green"
+    expected_state: "mixed_case_or_stable_state"
+    min_result_count: 1
+    samples: 3
+    interval: 0.5
+
+tolerance_cases:
+  - case_id: SEARCH-TOL-004
+    dimension: search_input_tolerance
+    keyword: "BLUE"
+    expected_state: "case_input_stable_state"
+  - case_id: SEARCH-TOL-002
+    dimension: search_input_tolerance
+    keyword: ""
+    expected_state: "stable_state"
+  - case_id: SEARCH-TOL-003
+    dimension: search_input_tolerance
+    keyword: "   "
+    expected_state: "stable_state"
+  - case_id: SEARCH-TOL-005
+    dimension: search_input_tolerance
+    keyword: "!@#$%^&*()"
+    expected_state: "stable_state"
+  - case_id: SEARCH-TOL-006
+    dimension: search_input_tolerance
+    keyword: "blueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblueblue"
+    expected_state: "stable_state"
+  - case_id: SEARCH-TOL-008
+    dimension: search_input_tolerance
+    keyword: "zzzz_no_colorhub_result_987654"
+    expected_state: "empty_or_stable_state"
+
+sequence_cases:
+  - case_id: SEARCH-SEQ-001
+    dimension: search_async_refresh
+    keywords: ["blue", "green", "pink"]
+    expected_state: "signature_changes_or_state_stable"
+
+repeat_cases:
+  - case_id: SEARCH-REPEAT-001
+    dimension: search_repeat_stability
+    keyword: "blue"
+    times: 2
+    expected_state: "repeatable_stable_state"
+
+async_refresh_cases:
+  - case_id: SEARCH-ASYNC-001
+    dimension: search_async_refresh
+    keyword: "green"
+    expected_state: "result_region_refreshed"
+
+image_cases:
+  - case_id: SEARCH-IMG-001
+    dimension: image_lazy_load
+    keyword: "green"
+    min_image_count: 1
+    expected_state: "images_loaded"
+
+detail_cases:
+  - case_id: SEARCH-DETAIL-001
+    dimension: route_jump_stability
+    keyword: "blue"
+    expected_state: "detail_page_stable"

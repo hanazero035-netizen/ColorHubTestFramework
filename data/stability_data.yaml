@@ -1,0 +1,50 @@
+defaults:
+  samples: 3
+  interval: 0.5
+  min_card_count: 1
+  min_image_count: 1
+  scroll_times: 2
+
+home_cases:
+  - case_id: HOME-LOAD-001
+    dimension: page_load_stability
+    expected_state: "home_core_loaded"
+  - case_id: HOME-REGION-001
+    dimension: element_timing_stability
+    expected_state: "recommend_region_visible_stable"
+  - case_id: HOME-CARD-001
+    dimension: dynamic_render_stability
+    min_card_count: 1
+    expected_state: "recommend_count_stable"
+  - case_id: HOME-SCROLL-001
+    dimension: dynamic_render_stability
+    scroll_times: 2
+    expected_state: "recommend_flow_not_disappear"
+  - case_id: HOME-IMG-001
+    dimension: image_lazy_load
+    min_image_count: 1
+    expected_state: "recommend_images_loaded"
+  - case_id: HOME-SEARCH-001
+    dimension: element_timing_stability
+    expected_state: "search_entry_visible_stable"
+  - case_id: HOME-STATE-001
+    dimension: dynamic_render_stability
+    expected_state: "loading_or_empty_state_traceable"
+  - case_id: HOME-SNAPSHOT-001
+    dimension: page_load_stability
+    expected_state: "page_snapshot_traceable"
+  - case_id: HOME-HREF-001
+    dimension: dynamic_render_stability
+    min_card_count: 1
+    expected_state: "recommend_card_href_traceable"
+
+trace_cases:
+  - case_id: TRACE-SCHEMA-001
+    dimension: traceability
+    expected_state: "trace_fields_defined"
+  - case_id: TRACE-JSON-001
+    dimension: traceability
+    expected_state: "json_records_readable"
+  - case_id: TRACE-CSV-001
+    dimension: traceability
+    expected_state: "csv_records_readable"

@@ -1,0 +1,42 @@
+route_cases:
+  - case_id: NAV-LOAD-001
+    dimension: route_load_stability
+    route_name: "recommend"
+    path: "/recommends"
+    expected_state: "route_core_loaded"
+  - case_id: NAV-LOAD-002
+    dimension: route_load_stability
+    route_name: "photos"
+    path: "/photos"
+    expected_state: "route_core_loaded_or_auth_redirect_traceable"
+  - case_id: NAV-LOAD-003
+    dimension: route_load_stability
+    route_name: "albums"
+    path: "/albums"
+    expected_state: "route_core_loaded_or_auth_redirect_traceable"
+
+jump_cases:
+  - case_id: NAV-JUMP-001
+    dimension: route_jump_stability
+    route_name: "photos"
+    expected_state: "url_changed_and_core_loaded_or_auth_redirect_traceable"
+  - case_id: NAV-JUMP-002
+    dimension: route_jump_stability
+    route_name: "albums"
+    expected_state: "url_changed_and_core_loaded_or_auth_redirect_traceable"
+
+history_cases:
+  - case_id: NAV-HISTORY-001
+    dimension: route_back_stability
+    route_name: "photos"
+    expected_state: "back_restores_previous_page"
+  - case_id: NAV-HISTORY-002
+    dimension: route_forward_stability
+    route_name: "albums"
+    expected_state: "forward_restores_target_page"
+
+window_cases:
+  - case_id: NAV-WINDOW-001
+    dimension: window_policy_traceability
+    route_name: "photos"
+    expected_state: "same_window_or_recorded_new_window"

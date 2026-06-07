@@ -1,0 +1,65 @@
+base_url: "https://colorhub.me/recommends"
+browser: "edge"
+driver_path: "drivers/edge/147.0.3912.72/msedgedriver.exe"
+
+timeout: 12
+page_load_timeout: 12
+implicitly_wait: 0
+headless: false
+window_maximize: true
+window_size:
+  width: 1366
+  height: 768
+
+report_dir: "reports"
+screenshot_dir: "reports/screenshots"
+trace_dir: "reports/trace"
+trace_json: "trace.json"
+trace_csv: "trace.csv"
+dashboard_report: "reports/colorhub_stability_dashboard.html"
+
+stability:
+  samples: 3
+  interval: 0.5
+  min_card_count: 1
+  min_image_count: 1
+  scroll_times: 2
+  route_timeout: 10
+
+http_diagnostics:
+  enabled: true
+  timeout: 8
+  method: "GET"
+  max_redirects: 5
+  max_failed_urls: 20
+  max_failed_images: 20
+  user_agent: "ColorHubTestFramework HTTP diagnostics"
+  json_report: "reports/http_diagnostics.json"
+  csv_report: "reports/http_diagnostics.csv"
+
+browser_state_snapshot:
+  enabled: true
+  json_report: "reports/browser_state_snapshots.json"
+  csv_report: "reports/browser_state_snapshots.csv"
+
+artifact_cleanup:
+  enabled: true
+  patterns:
+    - "reports/*.html"
+    - "reports/http_diagnostics.csv"
+    - "reports/http_diagnostics.json"
+    - "reports/browser_state_snapshots.csv"
+    - "reports/browser_state_snapshots.json"
+    - "reports/failure_analysis.csv"
+    - "reports/failure_analysis.json"
+    - "reports/latest_run_summary.json"
+    - "reports/screenshots/*.png"
+    - "reports/trace/*.csv"
+    - "reports/trace/*.json"
+  keep_patterns:
+    - "reports/assets/*"
+    - "reports/full_run_console.log"
+    - "reports/edge_start_verbose.log"
+    - "reports/excel_tables/*"
+    - "reports/excel_tables/source_csv/*"
+    - "reports/__init__.py"

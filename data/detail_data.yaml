@@ -1,0 +1,37 @@
+detail_cases:
+  - case_id: DETAIL-001
+    dimension: route_jump_stability
+    source: "home_recommend"
+    expected_state: "detail_opened"
+  - case_id: DETAIL-002
+    dimension: detail_content_stability
+    source: "home_recommend"
+    expected_fields: ["title_or_text", "image_or_color"]
+    expected_state: "core_content_visible"
+  - case_id: DETAIL-003
+    dimension: image_lazy_load
+    source: "home_recommend"
+    min_image_count: 1
+    expected_state: "main_image_loaded"
+  - case_id: DETAIL-004
+    dimension: detail_content_stability
+    source: "home_recommend"
+    expected_fields: ["title_or_description"]
+    expected_state: "text_not_empty"
+  - case_id: DETAIL-005
+    dimension: detail_data_integrity
+    source: "home_recommend"
+    hex_pattern: "^#[0-9A-Fa-f]{6}$"
+    expected_state: "hex_values_valid_if_present"
+  - case_id: DETAIL-006
+    dimension: detail_refresh_stability
+    source: "home_recommend"
+    expected_state: "core_content_visible_after_refresh"
+  - case_id: DETAIL-007
+    dimension: route_back_stability
+    source: "home_recommend"
+    expected_state: "source_page_restored"
+  - case_id: DETAIL-008
+    dimension: detail_content_stability
+    source: "home_recommend"
+    expected_state: "detail_snapshot_traceable"

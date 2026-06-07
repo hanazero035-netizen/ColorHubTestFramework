@@ -1,0 +1,35 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+*.egg
+venv/
+.env/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Browser profiles & drivers
+.browser-profiles/
+drivers/edge/*/
+drivers/chrome/*/
+*.exe
+
+# Test artifacts (auto-generated)
+reports/
+logs/
+*.log
+
+# pytest
+.pytest_cache/
+
+# OS
+Thumbs.db
+.DS_Store

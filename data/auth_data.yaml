@@ -1,0 +1,25 @@
+login_cases:
+  - case_id: AUTH-LOGIN-001
+    dimension: auth_entry_stability
+    expected_state: "login_entry_visible"
+  - case_id: AUTH-LOGIN-002
+    dimension: auth_page_stability
+    input: "third_party_auth_page"
+    expected_state: "unified_auth_page_or_oauth_options_loaded"
+  - case_id: AUTH-LOGIN-003
+    dimension: auth_page_stability
+    input: "oauth_options_traceability"
+    expected_state: "oauth_options_traceable_or_local_form_detected"
+  - case_id: AUTH-LOGIN-004
+    dimension: auth_page_tolerance
+    input: "no_local_credential_form"
+    scenario: "no_local_credential_form"
+    expected_state: "third_party_auth_options_visible_without_local_submit"
+  - case_id: AUTH-LOGIN-005
+    dimension: auth_page_tolerance
+    input: "no_local_submit_button"
+    scenario: "no_local_submit_button"
+    expected_state: "local_submit_skipped_and_auth_options_traceable"
+  - case_id: AUTH-LOGIN-006
+    dimension: route_back_stability
+    expected_state: "home_restored"

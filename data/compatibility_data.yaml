@@ -1,0 +1,11 @@
+browser_matrix:
+  - case_id: COMPAT-EDGE-001
+    dimension: runtime_config
+    browser: "edge"
+    headless: false
+    window_size: "1366x768"
+  - case_id: COMPAT-CHROME-001
+    dimension: runtime_config
+    browser: "chrome"
+    headless: true
+    window_size: "1366x768"
